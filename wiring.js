@@ -2,7 +2,7 @@
    The options are plain form fields in the HTML:
    - select[data-label]            one row in the summary
    - fieldset[data-choice]         pick-one section; its checked radio is the row's value
-   - .harness-parts[data-for=ID]   extra parts checkbox, only offered when radio ID is picked
+   - .harness-parts[data-for=ID]   extra part checkboxes, only offered when radio ID is picked
    - input[data-addon]             listed in the "Extras" row */
 (function () {
   // Change to true when you are ready to take quote requests.
@@ -32,10 +32,13 @@
 
     form.querySelectorAll("fieldset[data-choice]").forEach(function (section) {
       let value = section.querySelector("input[type=radio]:checked").value;
-      const option = section.querySelector(".harness-parts");
-      if (option && isOffered(option)) {
-        const input = option.querySelector("input");
-        value += input.checked ? " + " + input.value : " (wiring only)";
+      const offered = Array.from(section.querySelectorAll(".harness-parts")).filter(isOffered);
+      if (offered.length) {
+        const parts = offered
+          .map(function (option) { return option.querySelector("input"); })
+          .filter(function (input) { return input.checked; })
+          .map(function (input) { return input.value; });
+        value += parts.length ? " + " + parts.join(" + ") : " (wiring only)";
       }
       choices.push([section.dataset.choice, value]);
     });
