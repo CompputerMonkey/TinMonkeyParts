@@ -552,3 +552,109 @@ footer {
 .has-logo .brand-sub {
   margin-top: 8px;
 }
+
+/* A lone last card on the home page fills its row */
+.home-bg .card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* Wiring harness builder (see wiring.js) */
+.harness-layout fieldset {
+  margin: 0 0 16px 0;
+  padding: 10px 14px 14px 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 3px solid #475569;
+  border-radius: 8px;
+}
+
+.harness-layout legend {
+  padding: 2px 8px;
+  background: #dbe2ea;
+  border: 2px solid #475569;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: bold;
+}
+
+.harness-select,
+.harness-custom {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.88rem;
+  font-weight: bold;
+}
+
+.harness-custom[hidden] {
+  display: none;
+}
+
+.harness-select select,
+.harness-custom textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  background: #ffffff;
+  color: #111827;
+  border: 2px solid #64748b;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+.harness-option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.harness-option + .harness-option {
+  border-top: 1px solid #cbd5e1;
+}
+
+.harness-option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0 0;
+}
+
+.harness-summary h3 {
+  margin: 0;
+}
+
+.harness-summary td {
+  overflow-wrap: anywhere;
+}
+
+.harness-summary .card-btn {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.harness-summary .card-btn:disabled {
+  background-color: #e2e8f0;
+  color: #64748b;
+  border-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+@media (min-width: 760px) {
+  .harness-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .harness-summary {
+    position: sticky;
+    top: 16px;
+  }
+}
