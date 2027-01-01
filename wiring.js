@@ -1,6 +1,9 @@
 /* Wiring harness builder (wiring.html).
-   Options are plain form fields in the HTML. Anything added to the form with a
-   data-label shows up in the summary and the email automatically. */
+   The options are plain form fields in the HTML:
+   - select[data-label]            one row in the summary
+   - fieldset[data-choice]         pick-one section; its checked radio is the row's value
+   - .harness-parts[data-for=ID]   extra parts checkbox, only offered when radio ID is picked
+   - input[data-addon]             listed in the "Extras" row */
 (function () {
   // Change to true when you are ready to take quote requests.
   const QUOTES_OPEN = false;
@@ -14,15 +17,33 @@
   const customCheck = document.getElementById("custom-check");
   const customBox = document.getElementById("custom-box");
   const customText = document.getElementById("custom-text");
+  const partsOptions = Array.from(form.querySelectorAll(".harness-parts"));
+
+  function isOffered(option) {
+    return document.getElementById(option.dataset.for).checked;
+  }
 
   function readChoices() {
     const choices = [["Harness", "Engine bay"]];
+
     form.querySelectorAll("select[data-label]").forEach(function (select) {
       choices.push([select.dataset.label, select.value || "Not chosen yet"]);
     });
-    const addOns = Array.from(form.querySelectorAll("input[data-label]:checked"))
-      .map(function (input) { return input.dataset.label; });
-    choices.push(["Add-ons", addOns.length ? addOns.join(", ") : "None"]);
+
+    form.querySelectorAll("fieldset[data-choice]").forEach(function (section) {
+      let value = section.querySelector("input[type=radio]:checked").value;
+      const option = section.querySelector(".harness-parts");
+      if (option && isOffered(option)) {
+        const input = option.querySelector("input");
+        value += input.checked ? " + " + input.value : " (wiring only)";
+      }
+      choices.push([section.dataset.choice, value]);
+    });
+
+    const extras = Array.from(form.querySelectorAll("input[data-addon]:checked"))
+      .map(function (input) { return input.dataset.addon; });
+    choices.push(["Extras", extras.length ? extras.join(", ") : "None"]);
+
     if (customCheck.checked) {
       choices.push(["Custom request", customText.value.trim() || "Not described yet"]);
     }
@@ -31,6 +52,8 @@
 
   function update() {
     customBox.hidden = !customCheck.checked;
+    partsOptions.forEach(function (option) { option.hidden = !isOffered(option); });
+
     summary.replaceChildren();
     readChoices().forEach(function (choice) {
       const row = document.createElement("tr");

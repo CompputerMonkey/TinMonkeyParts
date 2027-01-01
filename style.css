@@ -658,3 +658,16 @@ footer {
     top: 16px;
   }
 }
+
+.harness-option[hidden] {
+  display: none;
+}
+
+.harness-parts {
+  margin-left: 28px;
+}
+
+.harness-note {
+  margin: 8px 0 0 0;
+  font-size: 0.82rem;
+}

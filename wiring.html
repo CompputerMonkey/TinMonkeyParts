@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wiring Harnesses &mdash; Rock Monkey</title>
-  <link rel="stylesheet" href="style.css?v=2.11" />
+  <link rel="stylesheet" href="style.css?v=2.12" />
 </head>
 <body class="parts-bg">
   <header class="site-header">
@@ -66,22 +66,46 @@
               </label>
             </fieldset>
 
+            <fieldset data-choice="Alternator">
+              <legend>2. Alternator</legend>
+              <label class="harness-option">
+                <input type="radio" name="alternator" value="Stock alternator" checked />
+                <span><strong>Stock Alternator</strong><br />Wired for the original alternator.</span>
+              </label>
+              <label class="harness-option">
+                <input type="radio" name="alternator" id="alternator-upgrade" value="80-100 amp alternator pigtail" />
+                <span><strong>80&ndash;100 Amp Alternator Pigtail</strong><br />Pre-wired with the pigtail for an 80&ndash;100 amp alternator.</span>
+              </label>
+              <label class="harness-option harness-parts" data-for="alternator-upgrade" hidden>
+                <input type="checkbox" value="alternator and bracket" />
+                <span><strong>Add the Alternator and Bracket</strong><br />Leave this unchecked if you already have them.</span>
+              </label>
+            </fieldset>
+
+            <fieldset data-choice="Ignition">
+              <legend>3. Ignition</legend>
+              <label class="harness-option">
+                <input type="radio" name="ignition" value="Stock single coil" checked />
+                <span><strong>Stock Single Coil</strong><br />Wired for the original ignition coil.</span>
+              </label>
+              <label class="harness-option">
+                <input type="radio" name="ignition" id="coil-upgrade" value="Coil pack wiring" />
+                <span><strong>Coil Pack Wiring</strong><br />Wired for coil packs instead of the single coil, including the wires for the coil pack timing computer.</span>
+              </label>
+              <label class="harness-option harness-parts" data-for="coil-upgrade" hidden>
+                <input type="checkbox" value="coil packs, timing computer, and bracket" />
+                <span><strong>Add the Coil Packs, Timing Computer, and Bracket</strong><br />Leave this unchecked if you already have them.</span>
+              </label>
+            </fieldset>
+
             <fieldset>
-              <legend>2. Add-Ons</legend>
+              <legend>4. Extras</legend>
               <label class="harness-option">
-                <input type="checkbox" data-label="Alternator upgrade" />
-                <span><strong>Alternator Upgrade</strong><br />Pre-wired into the harness. Upgrade parts come with the kit.</span>
+                <input type="checkbox" data-addon="Off-road light pigtails" />
+                <span><strong>Off-Road Light Pigtails</strong><br />Pigtails for wiring in your own lights. Lights are not included.</span>
               </label>
               <label class="harness-option">
-                <input type="checkbox" data-label="Coil pack upgrade" />
-                <span><strong>Coil Pack Upgrade</strong><br />Pre-wired into the harness. Upgrade parts come with the kit.</span>
-              </label>
-              <label class="harness-option">
-                <input type="checkbox" data-label="Off-road light wiring" />
-                <span><strong>Off-Road Lights</strong><br />Wiring for off-road lights.</span>
-              </label>
-              <label class="harness-option">
-                <input type="checkbox" data-label="Bus bar breakouts with light relays" />
+                <input type="checkbox" data-addon="Bus bar breakouts with light relays" />
                 <span><strong>Bus Bar Breakouts</strong><br />Extra power connections with light relays.</span>
               </label>
               <label class="harness-option">
@@ -98,6 +122,7 @@
             <h3>Your Build</h3>
             <table class="spec-table" id="harness-summary"></table>
             <button type="submit" class="card-btn" id="harness-quote" disabled>Request a Quote (Coming Soon)</button>
+            <p class="harness-note">I review every request with you before anything is ordered or paid for.</p>
           </div>
         </div>
       </form>
@@ -113,10 +138,10 @@
 
   <footer class="home-footer">
     Rock Monkey — Wiring harness service coming soon. Work in progress.
-    <div class="site-version">Version 2.11 | Updated January 1, 2027</div>
+    <div class="site-version">Version 2.12 | Updated January 1, 2027</div>
   </footer>
 
-  <script src="background.js?v=2.11"></script>
-  <script src="wiring.js?v=2.11"></script>
+  <script src="background.js?v=2.12"></script>
+  <script src="wiring.js?v=2.12"></script>
 </body>
 </html>
