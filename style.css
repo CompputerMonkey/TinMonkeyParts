@@ -42,6 +42,16 @@ body.parts-bg {
   background-attachment: scroll;
 }
 
+/* Recommended parts catalog page full-width slow-scrolling photo background (root directory) */
+body.catalog-bg {
+  background-color: #1f2933;
+  background-image: url("bgcatalog.jpg");
+  background-position: center 0%;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
 /* Taller header with zoomed-out repeating bgheader.png texture */
 .site-header {
   background-color: #1f2d3d;
