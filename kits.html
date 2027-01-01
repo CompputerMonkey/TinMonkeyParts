@@ -18,7 +18,7 @@
     <nav class="tab-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="kits.html" class="active">Rebuild Kits</a>
-      <a href="index.html#parts">Replacement or Upgrade Parts</a>
+      <a href="parts.html">Replacement Parts &amp; Upgrades</a>
       <a href="index.html#info">Part Catalog</a>
     </nav>
   </div>
@@ -66,5 +66,25 @@
   <footer class="kits-footer">
     Tin Monkey Parts — Draft catalog entry. Confirm specs and order rules before going live with orders.
   </footer>
+
+  <script>
+    (function () {
+      function syncBackgroundScroll() {
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - window.innerHeight;
+        if (maxScroll <= 0) {
+          document.body.style.backgroundPosition = "center 0%";
+          return;
+        }
+        const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+        const yPercent = (progress * 100).toFixed(2);
+        document.body.style.backgroundPosition = `center ${yPercent}%`;
+      }
+
+      window.addEventListener("scroll", syncBackgroundScroll, { passive: true });
+      window.addEventListener("resize", syncBackgroundScroll, { passive: true });
+      syncBackgroundScroll();
+    })();
+  </script>
 </body>
 </html>
