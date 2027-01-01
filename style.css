@@ -32,6 +32,16 @@ body.kits-bg {
   background-attachment: fixed;
 }
 
+/* Replacement parts & upgrades page fixed photo background (root directory) */
+body.parts-bg {
+  background-color: #1f2933;
+  background-image: url("bgparts.jpg");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
 /* Textured early-2000s shop header */
 .site-header {
   background-color: #1f2d3d;
@@ -142,7 +152,8 @@ main {
 
 body.home-bg .card,
 body.home-bg .info-block,
-body.kits-bg .kit-listing {
+body.kits-bg .kit-listing,
+body.parts-bg .kit-listing {
   background: rgba(248, 250, 252, 0.93);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
@@ -256,7 +267,8 @@ footer {
 }
 
 .home-footer,
-.kits-footer {
+.kits-footer,
+.parts-footer {
   background: rgba(248, 250, 252, 0.92);
   border: 1px solid #64748b;
   padding: 10px 14px;
