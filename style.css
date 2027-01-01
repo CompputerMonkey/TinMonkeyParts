@@ -124,7 +124,9 @@ main {
 
 .hero-note {
   background-color: #f8fafc;
-  background-image: url("bgbox.png");
+  background-image:
+    linear-gradient(rgba(248, 250, 252, 0.72), rgba(248, 250, 252, 0.72)),
+    url("bgbox.jpg");
   background-size: cover;
   background-position: center;
   border: 3px solid #475569;
@@ -136,7 +138,9 @@ main {
 
 .notice-box {
   background-color: #fffbeb;
-  background-image: url("bgbox.jpg");
+  background-image:
+    linear-gradient(rgba(255, 251, 235, 0.76), rgba(255, 251, 235, 0.76)),
+    url("bgbox.jpg");
   background-size: cover;
   background-position: center;
   border: 3px solid #b45309;
@@ -157,7 +161,9 @@ main {
 
 .card {
   background-color: #f8fafc;
-  background-image: url("bgbox.jpg");
+  background-image:
+    linear-gradient(rgba(248, 250, 252, 0.72), rgba(248, 250, 252, 0.72)),
+    url("bgbox.jpg");
   background-size: cover;
   background-position: center;
   border: 3px solid #475569;
@@ -183,7 +189,9 @@ main {
 
 .kit-listing {
   background-color: #f8fafc;
-  background-image: url("bgbox.jpg");
+  background-image:
+    linear-gradient(rgba(248, 250, 252, 0.72), rgba(248, 250, 252, 0.72)),
+    url("bgbox.jpg");
   background-size: cover;
   background-position: center;
   border: 3px solid #475569;
@@ -314,7 +322,9 @@ main {
 
 .info-block {
   background-color: #f8fafc;
-  background-image: url("bgbox.jpg");
+  background-image:
+    linear-gradient(rgba(248, 250, 252, 0.72), rgba(248, 250, 252, 0.72)),
+    url("bgbox.jpg");
   background-size: cover;
   background-position: center;
   border: 3px solid #475569;
@@ -348,7 +358,9 @@ footer {
 .kits-footer,
 .parts-footer {
   background-color: #f8fafc;
-  background-image: url("bgbox.jpg");
+  background-image:
+    linear-gradient(rgba(248, 250, 252, 0.72), rgba(248, 250, 252, 0.72)),
+    url("bgbox.jpg");
   background-size: cover;
   background-position: center;
   border: 3px solid #475569;
