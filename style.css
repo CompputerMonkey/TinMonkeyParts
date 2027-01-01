@@ -61,11 +61,11 @@ body.resources-bg::before {
   background-image: url("images/backgrounds/bgresources.jpg");
 }
 
-/* Taller header with zoomed-out repeating bgheader.png texture */
+/* Taller header with repeating bgheader.png texture (400px is its real size) */
 .site-header {
   background-color: #1f2d3d;
   background-image: url("images/backgrounds/bgheader.png");
-  background-size: 180px auto;
+  background-size: 400px auto;
   background-position: top left;
   background-repeat: repeat;
   color: #ffffff;
