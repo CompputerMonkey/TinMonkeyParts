@@ -12,50 +12,53 @@ body {
   text-align: center;
 }
 
-/* Home page full-width slow-scrolling photo background (root directory) */
-body.home-bg {
-  background-color: #1f2933;
-  background-image: url("bgmain.jpg");
-  background-position: center 0%;
-  background-size: 100% auto;
-  background-repeat: no-repeat;
-  background-attachment: scroll;
-}
-
-/* Rebuild kits page full-width slow-scrolling photo background (root directory) */
-body.kits-bg {
-  background-color: #1f2933;
-  background-image: url("bgkit.jpg");
-  background-position: center 0%;
-  background-size: 100% auto;
-  background-repeat: no-repeat;
-  background-attachment: scroll;
-}
-
-/* Replacement parts & upgrades page full-width slow-scrolling photo background (root directory) */
-body.parts-bg {
-  background-color: #1f2933;
-  background-image: url("bgparts.jpg");
-  background-position: center 0%;
-  background-size: 100% auto;
-  background-repeat: no-repeat;
-  background-attachment: scroll;
-}
-
-/* Recommended parts catalog page full-width slow-scrolling photo background (root directory) */
+/* Page photo backgrounds: fixed behind the content, always fills the screen.
+   background.js nudges --bg-y so the photo drifts slightly while scrolling. */
+body.home-bg,
+body.kits-bg,
+body.parts-bg,
 body.catalog-bg {
   background-color: #1f2933;
-  background-image: url("bgcatalog.jpg");
-  background-position: center 0%;
-  background-size: 100% auto;
+}
+
+body.home-bg::before,
+body.kits-bg::before,
+body.parts-bg::before,
+body.catalog-bg::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background-position: center var(--bg-y, 50%);
+  background-size: cover;
   background-repeat: no-repeat;
-  background-attachment: scroll;
+}
+
+body.home-bg::before {
+  background-image: url("images/backgrounds/bgmain.jpg");
+}
+
+body.kits-bg::before {
+  background-image: url("images/backgrounds/bgkit.jpg");
+}
+
+body.parts-bg::before {
+  background-image: url("images/backgrounds/bgparts.jpg");
+}
+
+body.catalog-bg::before {
+  background-image: url("images/backgrounds/bgcatalog.jpg");
 }
 
 /* Taller header with zoomed-out repeating bgheader.png texture */
 .site-header {
   background-color: #1f2d3d;
-  background-image: url("bgheader.png");
+  background-image: url("images/backgrounds/bgheader.png");
   background-size: 180px auto;
   background-position: top left;
   background-repeat: repeat;
@@ -142,7 +145,7 @@ main {
   background-color: #f8fafc;
   background-image:
     linear-gradient(rgba(248, 250, 252, 0.55), rgba(248, 250, 252, 0.55)),
-    url("bgbox.png");
+    url("images/backgrounds/bgbox.png");
   background-size: cover;
   background-position: center;
   border: 3px solid #475569;

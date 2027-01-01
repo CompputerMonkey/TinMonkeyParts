@@ -30,7 +30,7 @@
 
     <article class="kit-listing" id="replacement-fan-shroud">
       <h2>Replacement Fan Shroud</h2>
-      <img src="fan-shroud.jpg" alt="Replacement Fan Shroud in PA6/12 GF nylon for 1990-1992 Daihatsu Rocky" class="part-photo" />
+      <img src="images/products/fan-shroud.jpg" alt="Replacement Fan Shroud in PA6/12 GF nylon for 1990-1992 Daihatsu Rocky" class="part-photo" />
       <p>
         Bolt-in replacement fan shroud for 1990–1992 Daihatsu Rocky models. Made from PA6/12 GF nylon, which serves as a tougher upgrade over the stock polypropylene shroud. Compatible with the stock intake and should work with any modified intake.
       </p>
@@ -74,7 +74,7 @@
 
     <article class="kit-listing" id="upgraded-bolt-through-engine-mounts">
       <h2>Upgraded Bolt Through Engine Mounts</h2>
-      <img src="bolt-through-engine-mounts.jpg" alt="Upgraded Bolt Through Engine Mounts with HNBR bushings and hardware" class="part-photo" />
+      <img src="images/products/bolt-through-engine-mounts.jpg" alt="Upgraded Bolt Through Engine Mounts with HNBR bushings and hardware" class="part-photo" />
       <p>
         Bolt-in upgraded engine mounts designed for hard off-roading on 1990–1992 Daihatsu Rocky models.
       </p>
@@ -117,24 +117,6 @@
     Rock Monkey — Work in progress. Confirm specs, availability, and details before ordering.
   </footer>
 
-  <script>
-    (function () {
-      function syncBackgroundScroll() {
-        const doc = document.documentElement;
-        const maxScroll = doc.scrollHeight - window.innerHeight;
-        if (maxScroll <= 0) {
-          document.body.style.backgroundPosition = "center 0%";
-          return;
-        }
-        const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-        const yPercent = (progress * 100).toFixed(2);
-        document.body.style.backgroundPosition = `center ${yPercent}%`;
-      }
-
-      window.addEventListener("scroll", syncBackgroundScroll, { passive: true });
-      window.addEventListener("resize", syncBackgroundScroll, { passive: true });
-      syncBackgroundScroll();
-    })();
-  </script>
+  <script src="background.js"></script>
 </body>
 </html>
