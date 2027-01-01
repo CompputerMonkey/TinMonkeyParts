@@ -12,34 +12,34 @@ body {
   text-align: center;
 }
 
-/* Home page fixed photo background (root directory) */
+/* Home page slow-scrolling photo background (root directory) */
 body.home-bg {
   background-color: #1f2933;
   background-image: url("bgmain.jpg");
-  background-position: center center;
+  background-position: center 0%;
   background-size: cover;
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 
-/* Rebuild kits page fixed photo background (root directory) */
+/* Rebuild kits page slow-scrolling photo background (root directory) */
 body.kits-bg {
   background-color: #1f2933;
   background-image: url("bgkit.jpg");
-  background-position: center center;
+  background-position: center 0%;
   background-size: cover;
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 
-/* Replacement parts & upgrades page fixed photo background (root directory) */
+/* Replacement parts & upgrades page slow-scrolling photo background (root directory) */
 body.parts-bg {
   background-color: #1f2933;
   background-image: url("bgparts.jpg");
-  background-position: center center;
+  background-position: center 0%;
   background-size: cover;
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 
 /* Textured early-2000s shop header */
@@ -244,33 +244,3 @@ body.parts-bg .kit-listing {
   border: 1px solid #64748b;
   padding: 14px 16px;
   margin-top: 20px;
-  text-align: left;
-}
-
-.info-block h2 {
-  margin: 0 0 8px 0;
-  font-size: 1.05rem;
-}
-
-.info-block p {
-  margin: 6px 0;
-  font-size: 0.9rem;
-}
-
-footer {
-  max-width: 960px;
-  margin: 28px auto 20px auto;
-  padding: 12px 16px 0 16px;
-  border-top: 1px solid #64748b;
-  font-size: 0.84rem;
-  color: #334155;
-}
-
-.home-footer,
-.kits-footer,
-.parts-footer {
-  background: rgba(248, 250, 252, 0.92);
-  border: 1px solid #64748b;
-  padding: 10px 14px;
-  color: #111827;
-}
