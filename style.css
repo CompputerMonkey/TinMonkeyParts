@@ -1,3 +1,199 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Verdana, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.45;
+  color: #111827;
+  background-color: #d8dee6;
+  text-align: center;
+}
+
+/* Textured early-2000s shop header */
+.site-header {
+  background-color: #1f2d3d;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    linear-gradient(180deg, #2c3e50 0%, #17212b 100%);
+  color: #ffffff;
+  border-bottom: 3px solid #0e141b;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.brand-title {
+  font-size: 1.45rem;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+}
+
+.brand-sub {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+/* Styled tab bar below header */
+.tab-bar {
+  background-color: #c7d0da;
+  border-bottom: 2px solid #475569;
+  padding: 6px 12px 0 12px;
+}
+
+.tab-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.tab-nav a {
+  background-color: #e2e8f0;
+  color: #111827;
+  border: 1px solid #475569;
+  border-bottom: none;
+  padding: 5px 12px;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: bold;
+}
+
+.tab-nav a:hover {
+  background-color: #f8fafc;
+}
+
+.tab-nav a.active {
+  background-color: #f8fafc;
+  color: #0f172a;
+  padding-bottom: 6px;
+  margin-bottom: -2px;
+}
+
+main {
+  max-width: 960px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.notice-box {
+  background: #fffbeb;
+  border: 1px solid #b45309;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.card {
+  background: #f8fafc;
+  border: 1px solid #64748b;
+  padding: 14px;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  background: #e2e8f0;
+  border: 1px solid #64748b;
+  padding: 2px 6px;
+  margin-bottom: 8px;
+}
+
+.kit-listing {
+  background: #f8fafc;
+  border: 1px solid #64748b;
+  padding: 16px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.kit-listing h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.15rem;
+  border-bottom: 1px solid #94a3b8;
+  padding-bottom: 6px;
+}
+
+.part-photo {
+  display: block;
+  max-width: 100%;
+  width: 360px;
+  height: auto;
+  border: 1px solid #64748b;
+  background: #ffffff;
+  padding: 4px;
+  margin: 12px 0;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.86rem;
+  background: #ffffff;
+}
+
+.spec-table th,
+.spec-table td {
+  border: 1px solid #64748b;
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.spec-table th {
+  width: 28%;
+  background: #dbe2ea;
+  color: #111827;
+}
+
+.parts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  margin-top: 16px;
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+.parts-table th,
+.parts-table td {
+  border: 1px solid #64748b;
+  padding: 8px 10px;
+}
+
+.parts-table th {
+  background: #dbe2ea;
+}
+
 .info-block {
   background: #f8fafc;
   border: 1px solid #64748b;
@@ -8,10 +204,4 @@
 
 .info-block h2 {
   margin: 0 0 8px 0;
-  font-size: 1.05rem;
-}
-
-.info-block p {
-  margin: 6px 0;
-  font-size: 0.9rem;
-}
+  font-size: 1
