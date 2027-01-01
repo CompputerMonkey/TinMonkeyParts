@@ -509,3 +509,8 @@ footer {
     flex-direction: column;
   }
 }
+
+.part-links .card-btn {
+  margin: 2px 0;
+  text-align: center;
+}
