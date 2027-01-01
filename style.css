@@ -42,18 +42,13 @@ body.parts-bg {
   background-attachment: scroll;
 }
 
-/* Textured early-2000s shop header */
+/* Header using bgheader.png in repository root */
 .site-header {
   background-color: #1f2d3d;
-  background-image:
-    repeating-linear-gradient(
-      45deg,
-      rgba(255, 255, 255, 0.04) 0px,
-      rgba(255, 255, 255, 0.04) 2px,
-      transparent 2px,
-      transparent 7px
-    ),
-    linear-gradient(180deg, #2c3e50 0%, #17212b 100%);
+  background-image: url("bgheader.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: #ffffff;
   border-bottom: 3px solid #0e141b;
   padding: 14px 16px;
