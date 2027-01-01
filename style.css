@@ -17,14 +17,16 @@ body {
 body.home-bg,
 body.kits-bg,
 body.parts-bg,
-body.catalog-bg {
+body.catalog-bg,
+body.resources-bg {
   background-color: #1f2933;
 }
 
 body.home-bg::before,
 body.kits-bg::before,
 body.parts-bg::before,
-body.catalog-bg::before {
+body.catalog-bg::before,
+body.resources-bg::before {
   content: "";
   position: fixed;
   top: 0;
@@ -53,6 +55,10 @@ body.parts-bg::before {
 
 body.catalog-bg::before {
   background-image: url("images/backgrounds/bgcatalog.jpg");
+}
+
+body.resources-bg::before {
+  background-image: url("images/backgrounds/bgresources.jpg");
 }
 
 /* Taller header with zoomed-out repeating bgheader.png texture */
@@ -513,4 +519,11 @@ footer {
 .part-links .card-btn {
   margin: 2px 0;
   text-align: center;
+}
+
+/* Home page cards: two per row */
+@media (min-width: 640px) {
+  .home-bg .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
