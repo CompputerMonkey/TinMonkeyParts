@@ -12,6 +12,16 @@ body {
   text-align: center;
 }
 
+/* Home page fixed photo background */
+body.home-bg {
+  background-color: #1f2933;
+  background-image: url("images/33.jpg");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
 /* Textured early-2000s shop header */
 .site-header {
   background-color: #1f2d3d;
@@ -91,6 +101,13 @@ main {
   padding: 0 16px;
 }
 
+.hero-note {
+  background: rgba(248, 250, 252, 0.92);
+  border: 1px solid #64748b;
+  padding: 10px 14px;
+  color: #111827;
+}
+
 .notice-box {
   background: #fffbeb;
   border: 1px solid #b45309;
@@ -113,6 +130,12 @@ main {
   padding: 14px;
 }
 
+body.home-bg .card,
+body.home-bg .info-block {
+  background: rgba(248, 250, 252, 0.93);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
 .card h2 {
   margin-top: 0;
   font-size: 1.05rem;
@@ -129,79 +152,3 @@ main {
 
 .kit-listing {
   background: #f8fafc;
-  border: 1px solid #64748b;
-  padding: 16px;
-  margin-bottom: 18px;
-  text-align: left;
-}
-
-.kit-listing h2 {
-  margin: 0 0 8px 0;
-  font-size: 1.15rem;
-  border-bottom: 1px solid #94a3b8;
-  padding-bottom: 6px;
-}
-
-.part-photo {
-  display: block;
-  max-width: 100%;
-  width: 360px;
-  height: auto;
-  border: 1px solid #64748b;
-  background: #ffffff;
-  padding: 4px;
-  margin: 12px 0;
-}
-
-.spec-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 12px 0;
-  font-size: 0.86rem;
-  background: #ffffff;
-}
-
-.spec-table th,
-.spec-table td {
-  border: 1px solid #64748b;
-  padding: 7px 10px;
-  text-align: left;
-  vertical-align: top;
-}
-
-.spec-table th {
-  width: 28%;
-  background: #dbe2ea;
-  color: #111827;
-}
-
-.parts-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #ffffff;
-  margin-top: 16px;
-  text-align: left;
-  font-size: 0.86rem;
-}
-
-.parts-table th,
-.parts-table td {
-  border: 1px solid #64748b;
-  padding: 8px 10px;
-}
-
-.parts-table th {
-  background: #dbe2ea;
-}
-
-.info-block {
-  background: #f8fafc;
-  border: 1px solid #64748b;
-  padding: 14px 16px;
-  margin-top: 20px;
-  text-align: left;
-}
-
-.info-block h2 {
-  margin: 0 0 8px 0;
-  font-size: 1
