@@ -362,3 +362,10 @@ footer {
 .parts-footer {
   padding: 10px 14px;
 }
+
+/* Version number at the bottom of every page */
+.site-version {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
