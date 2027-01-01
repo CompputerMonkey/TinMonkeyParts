@@ -98,6 +98,7 @@ body.parts-bg {
   color: #111827;
   border: 1px solid #475569;
   border-bottom: none;
+  border-radius: 5px 5px 0 0;
   padding: 5px 12px;
   text-decoration: none;
   font-size: 0.84rem;
@@ -124,6 +125,7 @@ main {
 .hero-note {
   background: rgba(248, 250, 252, 0.92);
   border: 1px solid #64748b;
+  border-radius: 6px;
   padding: 10px 14px;
   color: #111827;
 }
@@ -131,6 +133,7 @@ main {
 .notice-box {
   background: rgba(255, 251, 235, 0.95);
   border: 1px solid #b45309;
+  border-radius: 6px;
   padding: 10px 14px;
   margin-bottom: 18px;
   font-size: 0.88rem;
@@ -147,6 +150,7 @@ main {
 .card {
   background: #f8fafc;
   border: 1px solid #64748b;
+  border-radius: 6px;
   padding: 14px;
 }
 
@@ -168,6 +172,7 @@ body.parts-bg .kit-listing {
   font-size: 0.76rem;
   background: #e2e8f0;
   border: 1px solid #64748b;
+  border-radius: 4px;
   padding: 2px 6px;
   margin-bottom: 8px;
 }
@@ -175,6 +180,7 @@ body.parts-bg .kit-listing {
 .kit-listing {
   background: #f8fafc;
   border: 1px solid #64748b;
+  border-radius: 6px;
   padding: 16px;
   margin-bottom: 18px;
   text-align: left;
@@ -184,4 +190,58 @@ body.parts-bg .kit-listing {
   margin: 0 0 8px 0;
   font-size: 1.15rem;
   border-bottom: 1px solid #94a3b8;
-  padding-bottom:
+  padding-bottom: 6px;
+}
+
+.part-photo {
+  display: block;
+  max-width: 100%;
+  width: 360px;
+  height: auto;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 4px;
+  margin: 12px 0;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 12px 0;
+  font-size: 0.86rem;
+  background: #ffffff;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.spec-table th,
+.spec-table td {
+  border-right: 1px solid #94a3b8;
+  border-bottom: 1px solid #94a3b8;
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.spec-table tr:last-child th,
+.spec-table tr:last-child td {
+  border-bottom: none;
+}
+
+.spec-table th:last-child,
+.spec-table td:last-child {
+  border-right: none;
+}
+
+.spec-table th {
+  width: 28%;
+  background: #dbe2ea;
+  color: #111827;
+}
+
+.parts-table {
+  width: 100%;
+  
