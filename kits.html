@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rebuild Kits — Rock Monkey</title>
-  <link rel="stylesheet" href="style.css?v=2.1" />
+  <link rel="stylesheet" href="style.css?v=2.2" />
 </head>
 <body class="kits-bg">
   <header class="site-header">
@@ -23,12 +23,16 @@
     </nav>
   </div>
 
-  <main>
+  <main class="listing-page">
     <div class="notice-box">
       <strong>Rebuild Kit Notes:</strong> Everything is built to order or stock is limited. Confirm fitment, model year, and details before ordering.
     </div>
 
-    <article class="kit-listing" id="power-steering-pump-seal-kit">
+    <div class="listing-layout">
+    <aside class="filter-box"></aside>
+
+    <div class="listings">
+    <article class="kit-listing" id="power-steering-pump-seal-kit" data-category="mechanical">
       <h2>Power Steering Pump Seal Kit</h2>
       <div class="photo-gallery">
         <img src="images/products/sealkitTemp.jpg" alt="Power Steering Pump Seal Kit components for Daihatsu Rocky F300" class="part-photo" />
@@ -74,7 +78,7 @@
       </div>
     </article>
 
-    <article class="kit-listing" id="starter-solenoid-rebuild-kit">
+    <article class="kit-listing" id="starter-solenoid-rebuild-kit" data-category="electrical">
       <h2>Starter Solenoid Rebuild Kit</h2>
       <div class="photo-gallery">
         <img src="images/products/starterRK.jpg" alt="Starter Solenoid Rebuild Kit contacts and hardware for Daihatsu Rocky" class="part-photo" />
@@ -119,6 +123,8 @@
         </ul>
       </div>
     </article>
+    </div>
+    </div>
 
     <section class="info-block" id="contact-info">
       <h2>Shop &amp; Contact Info</h2>
@@ -131,10 +137,11 @@
 
   <footer class="kits-footer">
     Rock Monkey — Work in progress. Confirm specs, availability, and details before ordering.
-    <div class="site-version">Version 2.1 | Updated January 1, 2027</div>
+    <div class="site-version">Version 2.2 | Updated January 1, 2027</div>
   </footer>
 
-  <script src="background.js?v=2.1"></script>
-  <script src="gallery.js?v=2.1"></script>
+  <script src="background.js?v=2.2"></script>
+  <script src="gallery.js?v=2.2"></script>
+  <script src="filter.js?v=2.2"></script>
 </body>
 </html>

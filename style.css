@@ -138,6 +138,7 @@ main {
 .card,
 .kit-listing,
 .info-block,
+.filter-box,
 .related-links,
 .home-footer,
 .kits-footer,
@@ -437,4 +438,74 @@ footer {
 
 .parts-table .card-btn {
   margin-top: 0;
+}
+
+/* Listing pages: filter box on the left, listings on the right (see filter.js) */
+.listing-page,
+.kits-footer,
+.parts-footer {
+  max-width: 1180px;
+}
+
+.filter-box {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.filter-box h2 {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.filter-options label {
+  padding: 4px 0;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.filter-options label:has(input:disabled) {
+  color: #64748b;
+  cursor: default;
+}
+
+.filter-options input {
+  width: 16px;
+  height: 16px;
+  margin: 0 4px 0 0;
+  vertical-align: -2px;
+}
+
+.filter-status {
+  margin: 8px 0 0 0;
+  font-size: 0.82rem;
+}
+
+.filter-box .card-btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .listing-layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .filter-box {
+    position: sticky;
+    top: 16px;
+  }
+
+  .filter-options {
+    flex-direction: column;
+  }
 }
