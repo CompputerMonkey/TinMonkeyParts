@@ -4,11 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rock Monkey</title>
-  <link rel="stylesheet" href="style.css?v=2.8" />
+  <link rel="stylesheet" href="style.css?v=2.9" />
 </head>
 <body class="home-bg">
   <header class="site-header">
     <div class="header-inner">
+      <!-- Shows images/logo.png once that file exists. Until then, the text name shows. -->
+      <img src="images/logo.png" alt="" class="brand-logo" onload="this.closest('.site-header').classList.add('has-logo')" />
       <div class="brand-title">Rock Monkey</div>
       <div class="brand-sub">Rocky Custom Kits &amp; Replacement Parts</div>
     </div>
@@ -58,7 +60,7 @@
     <section class="info-block" id="contact-info">
       <h2>Shop &amp; Contact Info</h2>
       <p><strong>Location:</strong> Logan, Utah</p>
-      <p><strong>Email:</strong> <a href="mailto:jeremy.nesnej@gmail.com">jeremy.nesnej@gmail.com</a></p>
+      <p><strong>Email:</strong> <a href="mailto:rockmonkeyparts@gmail.com">rockmonkeyparts@gmail.com</a></p>
       <p><strong>Email Response Times:</strong> 8:00 AM–8:00 PM and weekends as available.</p>
       <p><strong>Availability &amp; Feedback:</strong> My kits and parts are coming soon and nothing is in stock yet. If you have any questions, concerns, recommendations, or tips, email me.</p>
     </section>
@@ -66,9 +68,9 @@
 
   <footer class="home-footer">
     Rock Monkey — Draft framework, work in progress. Confirm specs and details before ordering.
-    <div class="site-version">Version 2.8 | Updated January 1, 2027</div>
+    <div class="site-version">Version 2.9 | Updated January 1, 2027</div>
   </footer>
 
-  <script src="background.js?v=2.8"></script>
+  <script src="background.js?v=2.9"></script>
 </body>
 </html>

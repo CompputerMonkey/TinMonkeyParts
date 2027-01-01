@@ -527,3 +527,28 @@ footer {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Header logo: hidden until images/logo.png loads, then it replaces the text name */
+.brand-logo {
+  display: none;
+  max-width: min(100%, 420px);
+  max-height: 130px;
+  margin: 0 auto;
+}
+
+.has-logo .brand-logo {
+  display: block;
+}
+
+/* Keep the name for screen readers and search engines */
+.has-logo .brand-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.has-logo .brand-sub {
+  margin-top: 8px;
+}
