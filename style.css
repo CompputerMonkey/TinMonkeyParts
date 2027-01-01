@@ -42,16 +42,17 @@ body.parts-bg {
   background-attachment: scroll;
 }
 
-/* Header using bgheader.png in repository root */
+/* Taller header with zoomed-out repeating bgheader.png texture */
 .site-header {
   background-color: #1f2d3d;
   background-image: url("bgheader.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-size: 180px auto;
+  background-position: top left;
+  background-repeat: repeat;
   color: #ffffff;
   border-bottom: 3px solid #0e141b;
-  padding: 14px 16px;
+  padding: 26px 16px;
+  min-height: 92px;
   text-align: center;
 }
 
