@@ -45,7 +45,7 @@ body.parts-bg {
 /* Recommended parts catalog page full-width slow-scrolling photo background (root directory) */
 body.catalog-bg {
   background-color: #1f2933;
-  background-image: url("images/background.jpg");
+  background-image: url("bgcatalog.jpg");
   background-position: center 0%;
   background-size: 100% auto;
   background-repeat: no-repeat;
