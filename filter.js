@@ -9,7 +9,8 @@
     ["mechanical", "Mechanical"],
     ["suspension", "Suspension"],
     ["hardware", "Hardware"],
-    ["accessories", "Accessories"]
+    ["accessories", "Accessories"],
+    ["cosmetic", "Cosmetic"]
   ];
 
   const box = document.querySelector(".filter-box");
