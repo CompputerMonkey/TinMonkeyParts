@@ -126,7 +126,7 @@ main {
   background-color: #f8fafc;
   background-image:
     linear-gradient(rgba(248, 250, 252, 0.72), rgba(248, 250, 252, 0.72)),
-    url("bgbox.jpg");
+    url("bgbox.png");
   background-size: cover;
   background-position: center;
   border: 3px solid #475569;
