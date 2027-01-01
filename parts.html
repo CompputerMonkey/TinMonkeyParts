@@ -63,8 +63,28 @@
     </article>
   </main>
 
-  <footer class="kits-footer">
+  <footer class="parts-footer">
     Tin Monkey Parts — Draft parts &amp; upgrades entry. Confirm specs and order rules before going live with orders.
   </footer>
+
+  <script>
+    (function () {
+      function syncBackgroundScroll() {
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - window.innerHeight;
+        if (maxScroll <= 0) {
+          document.body.style.backgroundPosition = "center 0%";
+          return;
+        }
+        const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+        const yPercent = (progress * 100).toFixed(2);
+        document.body.style.backgroundPosition = `center ${yPercent}%`;
+      }
+
+      window.addEventListener("scroll", syncBackgroundScroll, { passive: true });
+      window.addEventListener("resize", syncBackgroundScroll, { passive: true });
+      syncBackgroundScroll();
+    })();
+  </script>
 </body>
 </html>
