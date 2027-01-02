@@ -1,0 +1,13 @@
+// Tells Cloudflare how to publish the site. The name must match the project name in Cloudflare.
+{
+  "name": "rockmonkeyparts",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  }
+}

@@ -1,0 +1,202 @@
+/* Shopping cart: the order boxes on the listings, the Cart tab, and the cart page.
+   Products and prices are in products.js. Payment is handled by Stripe (see worker.js).
+   To try the shop before it opens, go to kits.html?test=1. */
+import { PRODUCTS, SHIPPING_CENTS, MAX_QUANTITY } from "./products.js";
+
+const STORAGE_KEY = "rock-monkey-cart";
+const TEST_KEY = "rock-monkey-test";
+const page = new URLSearchParams(location.search);
+
+// Test view lasts until the browser tab is closed
+if (page.get("test") === "1") sessionStorage.setItem(TEST_KEY, "1");
+const testing = sessionStorage.getItem(TEST_KEY) === "1";
+
+function canBuy(id) {
+  const product = Object.hasOwn(PRODUCTS, id) ? PRODUCTS[id] : null;
+  return Boolean(product) && (product.status === "buy" || (testing && product.status === "coming-soon"));
+}
+
+function readCart() {
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch {
+    // Unreadable cart: start empty
+  }
+  return Object.fromEntries(Object.entries(saved).filter(function ([id, quantity]) {
+    return canBuy(id) && Number.isInteger(quantity) && quantity >= 1 && quantity <= MAX_QUANTITY;
+  }));
+}
+
+function saveCart(cart) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  showCartTab();
+}
+
+function money(cents) {
+  return "$" + (cents % 100 === 0 ? cents / 100 : (cents / 100).toFixed(2));
+}
+
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+/* ---------- Cart tab ---------- */
+
+function showCartTab() {
+  const tab = document.querySelector(".cart-tab");
+  const count = Object.values(readCart()).reduce(function (sum, quantity) { return sum + quantity; }, 0);
+  tab.textContent = "Cart (" + count + ")";
+  tab.hidden = !Object.keys(PRODUCTS).some(canBuy);
+}
+
+/* ---------- Order boxes on the listings ---------- */
+
+function setUpListing(id) {
+  const product = PRODUCTS[id];
+  const listing = document.getElementById(id);
+  const action = listing && listing.querySelector(".order-action");
+  if (!action) return;
+
+  listing.querySelector(".order-price").textContent = money(product.price);
+  setSpec(listing, "Price", money(product.price));
+
+  const soldOut = product.status === "sold-out";
+  if (!canBuy(id) && !soldOut) return; // The page already says Coming Soon
+
+  const badge = listing.querySelector("h2 .coming-soon");
+  badge.textContent = soldOut ? "Sold Out" : testing ? "Test Mode" : "In Stock";
+  badge.classList.toggle("in-stock", product.status === "buy");
+  if (product.status !== "coming-soon") setSpec(listing, "Availability", soldOut ? "Sold out" : "In stock");
+
+  const button = action.querySelector(".order-btn");
+  if (soldOut) {
+    button.textContent = "Sold Out";
+    return;
+  }
+
+  const note = make("p", "order-note", "Secure checkout by Stripe");
+  note.setAttribute("role", "status");
+  button.textContent = "Add to Cart";
+  button.disabled = false;
+  button.addEventListener("click", function () {
+    const cart = readCart();
+    const full = cart[id] === MAX_QUANTITY;
+    if (!full) cart[id] = (cart[id] || 0) + 1;
+    saveCart(cart);
+    const link = make("a", "", "View cart");
+    link.href = "cart.html";
+    note.replaceChildren(full ? "That is the most I can sell in one order. " : cart[id] + " in your cart. ", link);
+  });
+  action.append(note);
+}
+
+function setSpec(listing, title, value) {
+  listing.querySelectorAll(".spec-table tr").forEach(function (row) {
+    if (row.cells[0].textContent.trim() === title) row.cells[1].textContent = value;
+  });
+}
+
+/* ---------- Cart page ---------- */
+
+function showCart(box) {
+  const cart = readCart();
+  const ids = Object.keys(cart);
+  if (ids.length === 0) {
+    const shop = make("a", "card-btn", "View Rebuild Kits");
+    shop.href = "kits.html";
+    box.replaceChildren(make("p", "", "Your cart is empty."), shop);
+    return;
+  }
+
+  let subtotal = 0;
+  const list = make("ul", "cart-list");
+  ids.forEach(function (id) {
+    const product = PRODUCTS[id];
+    subtotal += product.price * cart[id];
+
+    const name = make("a", "cart-name", product.name);
+    name.href = product.page + "#" + id;
+
+    const quantity = make("select");
+    quantity.setAttribute("aria-label", "Quantity of " + product.name);
+    for (let n = 1; n <= MAX_QUANTITY; n++) quantity.add(new Option(n, n, false, n === cart[id]));
+    quantity.addEventListener("change", function () {
+      changeItem(box, id, Number(quantity.value));
+    });
+
+    const remove = make("button", "card-btn", "Remove");
+    remove.type = "button";
+    remove.setAttribute("aria-label", "Remove " + product.name);
+    remove.addEventListener("click", function () { changeItem(box, id, 0); });
+
+    const row = make("li");
+    row.append(name, quantity, make("span", "cart-price", money(product.price * cart[id])), remove);
+    list.append(row);
+  });
+
+  const totals = make("table", "spec-table");
+  [["Items", subtotal], ["Shipping (US, flat rate)", SHIPPING_CENTS], ["Total", subtotal + SHIPPING_CENTS]]
+    .forEach(function ([title, cents]) {
+      const row = totals.insertRow();
+      row.append(make("th", "", title), make("td", "", money(cents)));
+    });
+
+  const button = make("button", "order-btn", "Check Out");
+  button.type = "button";
+  const note = make("p", "order-note", testing ? "Test mode: use card 4242 4242 4242 4242" : "Secure checkout by Stripe");
+  note.setAttribute("role", "status");
+  button.addEventListener("click", function () { checkOut(button, note); });
+
+  box.replaceChildren(list, totals, button, note);
+}
+
+function changeItem(box, id, quantity) {
+  const cart = readCart();
+  if (quantity) cart[id] = quantity;
+  else delete cart[id];
+  saveCart(cart);
+  showCart(box);
+}
+
+async function checkOut(button, note) {
+  button.disabled = true;
+  button.textContent = "Opening checkout...";
+  let problem = "Checkout is not working right now. Please try again or email me.";
+  try {
+    const response = await fetch("/api/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: readCart() })
+    });
+    const answer = await response.json();
+    if (answer.url) {
+      location.assign(answer.url);
+      return;
+    }
+    if (answer.error) problem = answer.error;
+  } catch {
+    // Keep the general message
+  }
+  button.disabled = false;
+  button.textContent = "Check Out";
+  note.textContent = problem;
+}
+
+/* ---------- Start ---------- */
+
+if (page.get("order") === "placed") localStorage.removeItem(STORAGE_KEY);
+Object.keys(PRODUCTS).forEach(setUpListing);
+showCartTab();
+
+const cartBox = document.getElementById("cart");
+if (cartBox) {
+  showCart(cartBox);
+  // Coming back from Stripe with the Back button can show an old copy of the page
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) showCart(cartBox);
+  });
+}

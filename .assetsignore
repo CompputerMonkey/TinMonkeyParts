@@ -1,0 +1,10 @@
+# Files in this folder that should not be published as web pages
+.git
+.gitignore
+.assetsignore
+.wrangler
+.dev.vars
+node_modules
+wrangler.jsonc
+worker.js
+README.md
