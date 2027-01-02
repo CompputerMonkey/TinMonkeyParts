@@ -79,6 +79,13 @@ function stripeHeaders(env) {
 
 /* ---------- Checkout ---------- */
 
+// Random, so nobody can guess another order or see how many there have been. Skips look-alikes such as 0 and O.
+function makeOrderNumber(testMode) {
+  const letters = "23456789BCDFGHJKMNPQRSTVWXYZABCD"; // 32 long, so each byte maps evenly
+  const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), function (n) { return letters[n % 32]; }).join("");
+  return (testMode ? "TEST-" : "RM-") + code;
+}
+
 async function checkout(request, env, url) {
   if (request.method !== "POST") return reply(405, { error: "Use the cart page to check out." });
   if (request.headers.get("Origin") !== url.origin) return reply(403, { error: "Please check out from the cart page." });
@@ -101,9 +108,10 @@ async function checkout(request, env, url) {
   if (shipping === null) return reply(400, { error: "That order is too big to ship this way. Please email me." });
 
   const site = "https://" + url.host;
+  const orderNumber = makeOrderNumber(testMode);
   const order = new URLSearchParams({
     mode: "payment",
-    success_url: site + "/thank-you?order=placed",
+    success_url: site + "/thank-you?order=" + orderNumber,
     cancel_url: site + "/cart",
     expires_at: Math.floor(Date.now() / 1000) + CHECKOUT_MINUTES * 60,
     "shipping_address_collection[allowed_countries][0]": "US",
@@ -113,6 +121,8 @@ async function checkout(request, env, url) {
     "shipping_options[0][shipping_rate_data][fixed_amount][currency]": "usd",
     "custom_text[shipping_address][message]": `Shipping was priced for ZIP ${zip}. To ship somewhere else, go back to the cart and change it.`,
     "metadata[quoted_zip]": zip,
+    "metadata[order_number]": orderNumber, // Read by the order tracker
+    "payment_intent_data[description]": "Rock Monkey order " + orderNumber,
     "custom_fields[0][key]": "rocky",
     "custom_fields[0][type]": "text",
     "custom_fields[0][label][type]": "custom",

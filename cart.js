@@ -243,7 +243,15 @@ async function checkOut(button, note, zip) {
 
 /* ---------- Start ---------- */
 
-if (page.get("order") === "placed") localStorage.removeItem(STORAGE_KEY);
+// Stripe sends buyers back to the thank-you page with their order number in the address
+const orderNumber = page.get("order") || "";
+const orderLine = document.getElementById("order-number");
+if (orderLine && /^(RM|TEST)-[A-Z0-9]{6}$/.test(orderNumber)) {
+  localStorage.removeItem(STORAGE_KEY);
+  orderLine.querySelector("strong").textContent = orderNumber;
+  orderLine.hidden = false;
+  document.getElementById("order-email").href += "%20" + orderNumber;
+}
 showCartTab();
 if (Object.keys(PRODUCTS).some(canBuy) && document.querySelector(".order-action, #cart")) await loadStock();
 Object.keys(PRODUCTS).forEach(setUpListing);
