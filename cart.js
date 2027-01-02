@@ -50,7 +50,6 @@ function showCartTab() {
   const tab = document.querySelector(".cart-tab");
   const count = Object.values(readCart()).reduce(function (sum, quantity) { return sum + quantity; }, 0);
   tab.textContent = "Cart (" + count + ")";
-  tab.hidden = !Object.keys(PRODUCTS).some(canBuy);
 }
 
 /* ---------- Order boxes on the listings ---------- */

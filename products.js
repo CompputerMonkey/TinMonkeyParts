@@ -13,6 +13,9 @@ export const PRODUCTS = {
   },
   "replacement-fan-shroud": {
     name: "Replacement Fan Shroud", price: 11000, status: "coming-soon", page: "parts.html"
+  },
+  "hood-release-cable-retainer": {
+    name: "Hood Release Cable Retainer (Dash Side)", price: 400, status: "coming-soon", page: "parts.html"
   }
 };
 
