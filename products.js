@@ -16,5 +16,5 @@ export const PRODUCTS = {
   }
 };
 
-export const SHIPPING_CENTS = 1000; // Flat rate per order
+export const SHIPPING_CENTS = 1200; // Flat rate per order
 export const MAX_QUANTITY = 10;     // Most of one item in a single order
