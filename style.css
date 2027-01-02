@@ -769,6 +769,12 @@ footer {
   font-weight: bold;
 }
 
+.cart-short {
+  display: block;
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+
 .cart-list select {
   padding: 6px;
   border: 2px solid #64748b;

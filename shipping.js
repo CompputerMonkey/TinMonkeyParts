@@ -14,7 +14,7 @@ export function findZone(zip) {
   return 0;
 }
 
-// Price in cents, or null if the ZIP is not valid or the order is too heavy for USPS
+// Price in cents, rounded up to a whole dollar, or null if the ZIP is not valid or the order is too heavy for USPS
 export function shippingCents(cart, zip) {
   const zone = findZone(zip);
   if (!zone) return null;
@@ -24,7 +24,7 @@ export function shippingCents(cart, zip) {
     if (price === null) return null;
     total += price + PACKAGING_CENTS;
   }
-  return total;
+  return Math.ceil(total / 100) * 100;
 }
 
 /* Big parts (ownBox) each get their own box, and small parts ride along in the first one.

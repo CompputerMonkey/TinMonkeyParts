@@ -13,6 +13,22 @@ const page = new URLSearchParams(location.search);
 if (page.get("test") === "1") sessionStorage.setItem(TEST_KEY, "1");
 const testing = sessionStorage.getItem(TEST_KEY) === "1";
 
+let stock = null; // { id: number left }, or null if it could not be loaded. Checkout always checks again.
+
+async function loadStock() {
+  try {
+    const response = await fetch("/api/stock", { signal: AbortSignal.timeout(6000) });
+    stock = response.ok ? await response.json() : null;
+  } catch {
+    stock = null;
+  }
+}
+
+// The most of one item that can go in the cart
+function limitFor(id) {
+  return stock && id in stock ? Math.min(MAX_QUANTITY, stock[id]) : MAX_QUANTITY;
+}
+
 function canBuy(id) {
   const product = Object.hasOwn(PRODUCTS, id) ? PRODUCTS[id] : null;
   return Boolean(product) && (product.status === "buy" || (testing && product.status === "coming-soon"));
@@ -65,32 +81,34 @@ function setUpListing(id) {
   listing.querySelector(".order-price").textContent = money(product.price);
   setSpec(listing, "Price", money(product.price));
 
-  const soldOut = product.status === "sold-out";
-  if (!canBuy(id) && !soldOut) return; // The page already says Coming Soon
+  if (!canBuy(id)) return; // The page already says Coming Soon
 
+  const limit = limitFor(id);
+  const soldOut = limit === 0;
+  const inStock = stock && id in stock ? stock[id] + " in stock" : "In stock";
   const badge = listing.querySelector("h2 .coming-soon");
-  badge.textContent = soldOut ? "Sold Out" : testing ? "Test Mode" : "In Stock";
-  badge.classList.toggle("in-stock", product.status === "buy");
-  if (product.status !== "coming-soon") setSpec(listing, "Availability", soldOut ? "Sold out" : "In stock");
+  badge.textContent = soldOut ? "Out of Stock" : product.status === "buy" ? "In Stock" : "Test Mode";
+  badge.classList.toggle("in-stock", product.status === "buy" && !soldOut);
+  setSpec(listing, "Availability", soldOut ? "Out of stock" : inStock);
 
   const button = action.querySelector(".order-btn");
   if (soldOut) {
-    button.textContent = "Sold Out";
-    return;
+    button.textContent = "Out of Stock";
+    return; // The button stays gray and cannot be clicked
   }
 
-  const note = make("p", "order-note", "Secure checkout by Stripe");
+  const note = make("p", "order-note", inStock + ". Secure checkout by Stripe");
   note.setAttribute("role", "status");
   button.textContent = "Add to Cart";
   button.disabled = false;
   button.addEventListener("click", function () {
     const cart = readCart();
-    const full = cart[id] === MAX_QUANTITY;
+    const full = (cart[id] || 0) >= limit;
     if (!full) cart[id] = (cart[id] || 0) + 1;
     saveCart(cart);
     const link = make("a", "", "View cart");
     link.href = "cart.html";
-    note.replaceChildren(full ? "That is the most I can sell in one order. " : cart[id] + " in your cart. ", link);
+    note.replaceChildren(full ? "You have all I can sell you right now in your cart. " : cart[id] + " in your cart. ", link);
   });
   action.append(note);
 }
@@ -124,7 +142,8 @@ function showCart(box) {
 
     const quantity = make("select");
     quantity.setAttribute("aria-label", "Quantity of " + product.name);
-    for (let n = 1; n <= MAX_QUANTITY; n++) quantity.add(new Option(n, n, false, n === cart[id]));
+    const limit = limitFor(id);
+    for (let n = 1; n <= Math.max(limit, cart[id]); n++) quantity.add(new Option(n, n, false, n === cart[id]));
     quantity.addEventListener("change", function () {
       changeItem(box, id, Number(quantity.value));
     });
@@ -133,6 +152,10 @@ function showCart(box) {
     remove.type = "button";
     remove.setAttribute("aria-label", "Remove " + product.name);
     remove.addEventListener("click", function () { changeItem(box, id, 0); });
+
+    if (cart[id] > limit) {
+      name.append(make("span", "cart-short", limit === 0 ? "Out of stock. Please remove it." : "Only " + limit + " left. Please lower the quantity."));
+    }
 
     const row = make("li");
     row.append(name, quantity, make("span", "cart-price", money(product.price * cart[id])), remove);
@@ -221,14 +244,15 @@ async function checkOut(button, note, zip) {
 /* ---------- Start ---------- */
 
 if (page.get("order") === "placed") localStorage.removeItem(STORAGE_KEY);
-Object.keys(PRODUCTS).forEach(setUpListing);
 showCartTab();
+if (Object.keys(PRODUCTS).some(canBuy) && document.querySelector(".order-action, #cart")) await loadStock();
+Object.keys(PRODUCTS).forEach(setUpListing);
 
 const cartBox = document.getElementById("cart");
 if (cartBox) {
   showCart(cartBox);
   // Coming back from Stripe with the Back button can show an old copy of the page
   window.addEventListener("pageshow", function (event) {
-    if (event.persisted) showCart(cartBox);
+    if (event.persisted) loadStock().then(function () { showCart(cartBox); });
   });
 }
