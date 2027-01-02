@@ -798,3 +798,20 @@ footer {
 .cart-help {
   text-align: center;
 }
+
+.cart-zip {
+  display: block;
+  margin-top: 14px;
+  font-weight: bold;
+}
+
+.cart-zip input {
+  width: 90px;
+  margin-left: 6px;
+  padding: 6px 8px;
+  border: 2px solid #64748b;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: normal;
+}

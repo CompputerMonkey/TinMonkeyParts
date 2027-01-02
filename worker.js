@@ -1,7 +1,8 @@
 /* Runs on Cloudflare, not in the browser. It turns a cart into a Stripe checkout page.
-   Prices always come from products.js, never from the browser, so they cannot be tampered with.
+   Prices and shipping always come from products.js and shipping.js, never from the browser, so they cannot be tampered with.
    The Stripe key is stored in Cloudflare as a secret named STRIPE_KEY. Never put it in this file. */
-import { PRODUCTS, SHIPPING_CENTS, MAX_QUANTITY } from "./products.js";
+import { PRODUCTS, MAX_QUANTITY } from "./products.js";
+import { findZone, shippingCents } from "./shipping.js";
 
 const STRIPE_VERSION = "2026-12-16.endive";
 
@@ -19,14 +20,20 @@ async function checkout(request, env, url) {
   if (!env.STRIPE_KEY) return reply(503, { error: "Checkout is not open yet." });
 
   const testMode = /^[rs]k_test_/.test(env.STRIPE_KEY);
-  let cart;
+  let cart = null;
+  let zip = "";
   try {
-    cart = (await request.json()).items;
+    const sent = await request.json();
+    cart = sent.items;
+    zip = String(sent.zip);
   } catch {
-    cart = null;
+    // Handled by findProblem
   }
   const problem = findProblem(cart, testMode);
   if (problem) return reply(400, { error: problem });
+  if (!findZone(zip)) return reply(400, { error: "Please enter your 5-digit ZIP code." });
+  const shipping = shippingCents(cart, zip);
+  if (shipping === null) return reply(400, { error: "That order is too big to ship this way. Please email me." });
 
   const site = "https://" + url.host;
   const order = new URLSearchParams({
@@ -35,9 +42,11 @@ async function checkout(request, env, url) {
     cancel_url: site + "/cart",
     "shipping_address_collection[allowed_countries][0]": "US",
     "shipping_options[0][shipping_rate_data][type]": "fixed_amount",
-    "shipping_options[0][shipping_rate_data][display_name]": "Flat rate shipping",
-    "shipping_options[0][shipping_rate_data][fixed_amount][amount]": SHIPPING_CENTS,
+    "shipping_options[0][shipping_rate_data][display_name]": "USPS Ground Advantage to ZIP " + zip,
+    "shipping_options[0][shipping_rate_data][fixed_amount][amount]": shipping,
     "shipping_options[0][shipping_rate_data][fixed_amount][currency]": "usd",
+    "custom_text[shipping_address][message]": `Shipping was priced for ZIP ${zip}. To ship somewhere else, go back to the cart and change it.`,
+    "metadata[quoted_zip]": zip,
     "custom_fields[0][key]": "rocky",
     "custom_fields[0][type]": "text",
     "custom_fields[0][label][type]": "custom",

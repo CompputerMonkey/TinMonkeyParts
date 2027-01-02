@@ -1,9 +1,11 @@
 /* Shopping cart: the order boxes on the listings, the Cart tab, and the cart page.
-   Products and prices are in products.js. Payment is handled by Stripe (see worker.js).
+   Products and prices are in products.js, and shipping is in shipping.js. Payment is handled by Stripe (see worker.js).
    To try the shop before it opens, go to kits.html?test=1. */
-import { PRODUCTS, SHIPPING_CENTS, MAX_QUANTITY } from "./products.js";
+import { PRODUCTS, MAX_QUANTITY } from "./products.js";
+import { findZone, shippingCents } from "./shipping.js";
 
 const STORAGE_KEY = "rock-monkey-cart";
+const ZIP_KEY = "rock-monkey-zip";
 const TEST_KEY = "rock-monkey-test";
 const page = new URLSearchParams(location.search);
 
@@ -137,20 +139,51 @@ function showCart(box) {
     list.append(row);
   });
 
+  const zip = make("input");
+  zip.type = "text";
+  zip.inputMode = "numeric";
+  zip.autocomplete = "postal-code";
+  zip.maxLength = 5;
+  zip.value = localStorage.getItem(ZIP_KEY) || "";
+  const zipLabel = make("label", "cart-zip", "Ship to ZIP code ");
+  zipLabel.append(zip);
+
   const totals = make("table", "spec-table");
-  [["Items", subtotal], ["Shipping (US, flat rate)", SHIPPING_CENTS], ["Total", subtotal + SHIPPING_CENTS]]
-    .forEach(function ([title, cents]) {
+  function showTotals() {
+    const shipping = shippingCents(cart, zip.value);
+    let shippingText = "Enter your ZIP code";
+    if (shipping !== null) shippingText = money(shipping);
+    else if (findZone(zip.value)) shippingText = "Too big to ship this way. Please email me.";
+    else if (zip.value.length === 5) shippingText = "ZIP code not found";
+
+    totals.replaceChildren();
+    [["Items", money(subtotal)], ["Shipping (USPS Ground Advantage)", shippingText],
+      ["Total", shipping === null ? "" : money(subtotal + shipping)]].forEach(function ([title, text]) {
       const row = totals.insertRow();
-      row.append(make("th", "", title), make("td", "", money(cents)));
+      row.append(make("th", "", title), make("td", "", text));
     });
+  }
+  zip.addEventListener("input", function () {
+    zip.value = zip.value.replace(/\D/g, "");
+    localStorage.setItem(ZIP_KEY, zip.value);
+    showTotals();
+  });
+  showTotals();
 
   const button = make("button", "order-btn", "Check Out");
   button.type = "button";
   const note = make("p", "order-note", testing ? "Test mode: use card 4242 4242 4242 4242" : "Secure checkout by Stripe");
   note.setAttribute("role", "status");
-  button.addEventListener("click", function () { checkOut(button, note); });
+  button.addEventListener("click", function () {
+    if (!findZone(zip.value)) {
+      note.textContent = "Please enter your 5-digit ZIP code.";
+      zip.focus();
+      return;
+    }
+    checkOut(button, note, zip.value);
+  });
 
-  box.replaceChildren(list, totals, button, note);
+  box.replaceChildren(list, zipLabel, totals, button, note);
 }
 
 function changeItem(box, id, quantity) {
@@ -161,7 +194,7 @@ function changeItem(box, id, quantity) {
   showCart(box);
 }
 
-async function checkOut(button, note) {
+async function checkOut(button, note, zip) {
   button.disabled = true;
   button.textContent = "Opening checkout...";
   let problem = "Checkout is not working right now. Please try again or email me.";
@@ -169,7 +202,7 @@ async function checkOut(button, note) {
     const response = await fetch("/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ items: readCart() })
+      body: JSON.stringify({ items: readCart(), zip: zip })
     });
     const answer = await response.json();
     if (answer.url) {
