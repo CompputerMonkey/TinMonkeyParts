@@ -671,3 +671,79 @@ footer {
   margin: 8px 0 0 0;
   font-size: 0.82rem;
 }
+
+/* Product order box (see order.js) */
+.order-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  align-items: flex-start;
+}
+
+.order-row .photo-gallery {
+  flex: 1 1 260px;
+}
+
+.order-box {
+  flex: 1 1 260px;
+  margin: 12px 0;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 3px solid #475569;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.order-box p {
+  margin: 8px 0;
+}
+
+.order-box .order-price {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: bold;
+}
+
+.order-btn {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #b45309;
+  color: #ffffff;
+  border: 2px solid #7c2d12;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+}
+
+.order-btn:hover {
+  background-color: #92400e;
+}
+
+.order-btn:disabled {
+  background-color: #e2e8f0;
+  color: #475569;
+  border-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.order-box .order-note {
+  margin: 6px 0 0 0;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.order-box .order-help {
+  margin-bottom: 0;
+  line-height: 1.9;
+}
+
+.coming-soon.in-stock {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #16a34a;
+}
